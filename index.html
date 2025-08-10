@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ViralDrop — Produits tendance du moment</title>
+  <meta name="description" content="Boutique express pour lancer des produits viraux : landing page optimisée, mise en avant vidéo, avis, FAQ et mini-panier." />
+  <meta property="og:title" content="ViralDrop — Produits tendance du moment" />
+  <meta property="og:description" content="Lancez vos best-sellers en quelques minutes : fiches produits, preuves sociales, CTA clairs, et intégration checkout." />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1220;          /* fond doux */
+      --panel:#0f172a;       /* surface */
+      --muted:#1e293b;       /* bordures, chips */
+      --text:#e5e7eb;        /* texte principal */
+      --sub:#a7b0bf;         /* texte secondaire */
+      --brand:#22d3ee;       /* accent cyan */
+      --brand-2:#06b6d4;     /* hover */
+      --danger:#ef4444;      /* accents d'alerte */
+      --ok:#22c55e;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      color:var(--text); background:radial-gradient(1200px 600px at 70% -10%, #162036 0%, transparent 60%), var(--bg);
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:1200px; margin:0 auto; padding:24px}
+    header{
+      position:sticky; top:0; z-index:40; backdrop-filter:saturate(140%) blur(8px);
+      background:linear-gradient(180deg, rgba(15,23,42,.9), rgba(15,23,42,.6));
+      border-bottom:1px solid #22314b;
+    }
+    .nav{display:flex; align-items:center; gap:16px; justify-content:space-between}
+    .logo{display:flex; gap:10px; align-items:center; font-weight:700}
+    .logo-badge{
+      width:28px; height:28px; display:grid; place-items:center; border-radius:10px;
+      background:linear-gradient(135deg, var(--brand) 0%, #60a5fa 100%);
+      box-shadow:var(--shadow);
+    }
+    .logo b{letter-spacing:.2px}
+    .nav-cta{display:flex; gap:10px; align-items:center}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      height:44px; padding:0 16px; border-radius:12px; font-weight:600; border:1px solid transparent;
+      background:var(--brand); color:#001018; box-shadow:var(--shadow); transition:all .18s ease;
+    }
+    .btn:hover{transform:translateY(-1px); background:var(--brand-2)}
+    .btn.ghost{background:transparent; color:var(--text); border-color:#2b3a55; box-shadow:none}
+    .btn.ghost:hover{border-color:#3a4b6b; background:#0e1a30}
+    .hero{
+      padding:36px 0 16px; position:relative; overflow:hidden;
+    }
+    .hero .grid{display:grid; grid-template-columns:1.2fr .8fr; gap:28px}
+    .badge{
+      display:inline-flex; gap:8px; align-items:center; padding:8px 12px; border-radius:999px; border:1px solid #2b3a55; color:var(--sub);
+      font-size:14px;
+    }
+    .title{font-size:clamp(28px, 3.6vw, 48px); line-height:1.05; margin:14px 0 10px}
+    .lead{color:var(--sub); font-size:18px}
+    .hero-card{
+      background:linear-gradient(180deg, #0f192f, #0c1426); border:1px solid #22314b; border-radius:var(--radius);
+      padding:18px; box-shadow:var(--shadow);
+    }
+    .kpis{display:flex; gap:14px; flex-wrap:wrap; margin-top:16px}
+    .kpi{flex:1 1 140px; background:#0d182e; border:1px solid #21304b; border-radius:12px; padding:12px}
+    .kpi b{font-size:20px}
+
+    /* Filtres + grille produits */
+    .filters{display:flex; flex-wrap:wrap; gap:10px; margin:8px 0 16px}
+    .chip{padding:8px 12px; border:1px solid #2b3a55; border-radius:999px; color:var(--sub); cursor:pointer; user-select:none}
+    .chip.active{border-color:var(--brand); color:#001018; background:var(--brand)}
+
+    .search{width:100%; display:flex; gap:10px; margin:6px 0 18px}
+    .search input{flex:1; height:46px; border-radius:12px; border:1px solid #2b3a55; background:#0b1427; color:var(--text); padding:0 14px}
+
+    .grid-products{display:grid; grid-template-columns:repeat(12,1fr); gap:14px}
+    .card{
+      grid-column:span 4; background:linear-gradient(180deg, #0f192f, #0c1426);
+      border:1px solid #22314b; border-radius:16px; overflow:hidden; display:flex; flex-direction:column; min-height:100%;
+    }
+    .card .img{
+      position:relative; aspect-ratio: 4/3; background:#111b33; overflow:hidden;
+    }
+    .card .img img, .card .img video{width:100%; height:100%; object-fit:cover; display:block}
+    .pill{
+      position:absolute; top:12px; left:12px; padding:6px 10px; border-radius:999px; background:rgba(2,6,23,.7); border:1px solid #24406a; font-size:12px; color:#b6c3d8;
+    }
+    .card .body{padding:14px; display:flex; gap:10px; flex-direction:column}
+    .price{display:flex; align-items:baseline; gap:8px}
+    .price b{font-size:20px}
+    .price s{color:#8aa0be}
+    .stars{font-size:14px; color:#f8d66d}
+    .actions{margin-top:auto; display:flex; gap:10px}
+
+    /* Drawer panier */
+    .drawer{position:fixed; inset:0; pointer-events:none}
+    .drawer .mask{position:absolute; inset:0; background:rgba(2,6,23,.6); opacity:0; transition:opacity .2s}
+    .drawer .panel{position:absolute; top:0; right:-420px; width:420px; max-width:96vw; height:100%; background:#0f172a; border-left:1px solid #22314b; box-shadow:var(--shadow); transition:right .25s; display:flex; flex-direction:column}
+    .drawer.open{pointer-events:auto}
+    .drawer.open .mask{opacity:1}
+    .drawer.open .panel{right:0}
+    .cart-items{flex:1; overflow:auto; padding:16px}
+    .cart-item{display:grid; grid-template-columns:64px 1fr auto; gap:10px; align-items:center; padding:10px 0; border-bottom:1px dashed #25344f}
+    .cart-item img{width:64px; height:64px; object-fit:cover; border-radius:8px}
+    .qty{display:inline-flex; align-items:center; gap:8px; border:1px solid #2b3a55; border-radius:10px; padding:4px 8px}
+    .qty button{background:transparent; border:0; color:var(--text); font-size:18px; cursor:pointer}
+    .checkout{padding:16px; border-top:1px solid #22314b}
+    .totals{display:flex; justify-content:space-between; align-items:center; margin-bottom:12px}
+
+    /* Sections */
+    section{margin:20px 0 40px}
+    .features{display:grid; grid-template-columns:repeat(12,1fr); gap:14px}
+    .feature{grid-column:span 4; background:#0d182e; border:1px solid #21304b; border-radius:14px; padding:14px}
+
+    .faq{display:grid; grid-template-columns:repeat(12,1fr); gap:14px}
+    .qa{grid-column:span 6; background:#0d182e; border:1px solid #21304b; border-radius:14px; padding:14px}
+
+    footer{border-top:1px solid #21304b; background:#0d172a; color:#9fb0c9}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero .grid{grid-template-columns:1fr;}
+      .card{grid-column:span 6}
+      .feature{grid-column:span 6}
+      .qa{grid-column:span 12}
+    }
+    @media (max-width: 640px){
+      .card{grid-column:span 12}
+      .nav{gap:8px}
+      .btn{height:42px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#">
+        <span class="logo-badge">⚡</span>
+        <b>ViralDrop</b>
+      </a>
+      <nav class="nav-cta">
+        <a class="btn ghost" href="#products">Produits</a>
+        <button class="btn" id="openCart">Mon panier</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="grid">
+        <div>
+          <span class="badge">🚀 Prêt à vendre en 10 minutes</span>
+          <h1 class="title">Lance tes <span style="color:var(--brand)">produits viraux</span> avec une page qui convertit.</h1>
+          <p class="lead">Ajoute tes produits, colle tes liens Shopify (ou Stripe/PayPal), publie. Optimisé pour mobile, vidéo courte, preuves sociales et upsell.</p>
+          <div style="display:flex; gap:10px; margin:16px 0 4px">
+            <a class="btn" href="#products">Voir les produits</a>
+            <a class="btn ghost" href="#faq">Questions fréquentes</a>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><b>+42%</b><br><span class="sub">Taux de clics CTA*</span></div>
+            <div class="kpi"><b>-30%</b><br><span class="sub">Abandon panier*</span></div>
+            <div class="kpi"><b>~2m45</b><br><span class="sub">Temps moyen sur page*</span></div>
+          </div>
+          <small style="color:#7f91ad">* Indicateurs observés sur campagnes tests.
+          </small>
+        </div>
+        <div class="hero-card">
+          <div style="position:relative; border-radius:12px; overflow:hidden; border:1px solid #24406a">
+            <video src="" poster="https://images.unsplash.com/photo-1512446733611-9099a758e5a6?q=80&w=1200&auto=format&fit=crop" autoplay muted loop playsinline></video>
+          </div>
+          <div style="display:flex; gap:10px; margin-top:12px">
+            <div class="feature" style="grid-column:span 6; flex:1">
+              <b>Checkout rapide</b>
+              <p class="sub">Bouton "Acheter maintenant" pointant vers votre checkout (Shopify, Stripe, PayPal).</p>
+            </div>
+            <div class="feature" style="grid-column:span 6; flex:1">
+              <b>Preuves sociales</b>
+              <p class="sub">Avis, étoiles et UGC prêts à l'emploi pour rassurer et convertir.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="products">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px">
+        <h2 style="margin:0">Produits en tendance</h2>
+        <div class="search">
+          <input id="search" placeholder="Rechercher un produit… (ex: visage, auto, téléphone)" />
+          <button class="btn ghost" id="resetFilters">Réinitialiser</button>
+        </div>
+      </div>
+
+      <div class="filters" id="filters"></div>
+      <div class="grid-products" id="grid"></div>
+    </section>
+
+    <section>
+      <h2>Pourquoi cette page convertit</h2>
+      <div class="features">
+        <div class="feature">
+          <b>Design mobile-first</b>
+          <p class="sub">Plus de 80% du trafic payant vient du mobile. La page est ultra rapide, claire et sans friction.</p>
+        </div>
+        <div class="feature">
+          <b>Storytelling + vidéo courte</b>
+          <p class="sub">Intégrez des vidéos de 10–20s façon TikTok/Reels qui montrent le "avant/après" et l'émotion.</p>
+        </div>
+        <div class="feature">
+          <b>Preuves & rareté</b>
+          <p class="sub">Avis réels, compte à rebours, stock limité simulé pour déclencher l'achat maintenant.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <div class="faq">
+        <div class="qa">
+          <b>Comment changer les produits ?</b>
+          <p class="sub">Dans le code, modifiez le tableau <code>PRODUCTS</code> (images, prix, tags, lien d'achat). Vous pouvez copier-coller pour ajouter un nouveau produit en 10 secondes.</p>
+        </div>
+        <div class="qa">
+          <b>Comment connecter à Shopify / Stripe ?</b>
+          <p class="sub">Renseignez <code>buyUrl</code> avec le lien de votre checkout (Shopify "/cart" prérempli, lien Stripe Payment Link, PayPal, WhatsApp Business, etc.).</p>
+        </div>
+        <div class="qa">
+          <b>Puis‑je suivre les conversions ?</b>
+          <p class="sub">Ajoutez vos scripts Meta/TikTok/GA4 dans la section <code>&lt;script id="analytics"&gt;</code>. Les clics sont déjà taggés avec des attributs <code>data-*</code>.</p>
+        </div>
+        <div class="qa">
+          <b>Le mini‑panier est‑il réel ?</b>
+          <p class="sub">Oui côté front (localStorage). Pour un vrai stock, confiez le checkout à Shopify/Stripe et mappez l'URL panier.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap">
+      <div>© <span id="year"></span> ViralDrop. Tous droits réservés.</div>
+      <div style="display:flex; gap:10px; align-items:center">
+        <a class="chip" href="#">Mentions légales</a>
+        <a class="chip" href="#">Politique de retour</a>
+        <a class="chip" href="#">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modale produit -->
+  <div id="modal" style="position:fixed; inset:0; display:none; place-items:center">
+    <div id="modalMask" style="position:absolute; inset:0; background:rgba(2,6,23,.65)"></div>
+    <div style="position:relative; width:min(980px, 96vw); background:#0f172a; border:1px solid #22314b; border-radius:18px; box-shadow:var(--shadow); overflow:hidden">
+      <div style="display:grid; grid-template-columns:1.2fr .8fr; gap:0; max-height:min(80vh, 760px)">
+        <div style="background:#0b1427; border-right:1px solid #22314b; overflow:auto">
+          <img id="modalImg" alt="" style="width:100%; height:auto; display:block" />
+          <video id="modalVid" controls style="display:none; width:100%"></video>
+        </div>
+        <div style="padding:16px; display:flex; flex-direction:column; gap:10px">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px">
+            <h3 id="modalTitle" style="margin:0"></h3>
+            <button id="closeModal" class="chip">✕</button>
+          </div>
+          <div class="stars" id="modalStars">★★★★★</div>
+          <div class="price"><b id="modalPrice"></b> <s id="modalCompare"></s></div>
+          <p class="sub" id="modalDesc"></p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap" id="modalTags"></div>
+          <div style="margin-top:auto; display:flex; gap:10px; flex-wrap:wrap">
+            <button class="btn" id="modalBuy">Acheter maintenant</button>
+            <button class="btn ghost" id="modalAdd">Ajouter au panier</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Drawer Panier -->
+  <div class="drawer" id="drawer">
+    <div class="mask" id="drawerMask"></div>
+    <div class="panel">
+      <div style="display:flex; align-items:center; justify-content:space-between; padding:12px 16px; border-bottom:1px solid #22314b">
+        <b>Mon panier</b>
+        <button class="chip" id="closeCart">✕</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="checkout">
+        <div class="totals"><span>Total</span> <b id="cartTotal">€0,00</b></div>
+        <button class="btn" id="checkoutBtn">Passer au paiement</button>
+        <div class="sub" style="margin-top:8px">* Le paiement est géré par votre plateforme (Shopify/Stripe). Les articles seront transférés vers le checkout.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =====================
+    // 1) Données produits
+    // =====================
+    const PRODUCTS = [
+      {
+        id: 'ice-bowl',
+        title: 'Bowl Cryo Visage – IceGlow™',
+        desc: 'Thérapie froide express pour dégonfler, lisser et illuminer le teint en 60 secondes.',
+        image: 'https://images.unsplash.com/photo-1616394584738-fc6b9588a2b2?q=80&w=1200&auto=format&fit=crop',
+        video: '',
+        price: 24.90,
+        compareAt: 39.90,
+        rating: 4.8,
+        tags: ['beauté', 'bien-être', 'viral'],
+        badge: '🔥 Tendances TikTok',
+        buyUrl: 'https://votre-boutique.myshopify.com/cart/12345:1'
+      },
+      {
+        id: 'neck-fan',
+        title: 'Ventilo de Cou – ShieldCool Pro',
+        desc: 'Reste au frais partout. Silencieux, 3 vitesses, autonomie 8h. Parfait bureau/sport.',
+        image: 'https://images.unsplash.com/photo-1518445314593-360ee9a1d78d?q=80&w=1200&auto=format&fit=crop',
+        video: '',
+        price: 29.90,
+        compareAt: 49.90,
+        rating: 4.6,
+        tags: ['maison', 'été', 'gadget'],
+        badge: '☀️ Best-seller été',
+        buyUrl: 'https://votre-boutique.myshopify.com/cart/67890:1'
+      },
+      {
+        id: 'grip',
+        title: 'Grip Trainer – FingerFlex',
+        desc: 'Renforcement des doigts et de la poigne. Idéal escalade, muscu, rééducation.',
+        image: 'https://images.unsplash.com/photo-1605296866985-34ba3c0b5406?q=80&w=1200&auto=format&fit=crop',
+        video: '',
+        price: 14.90,
+        compareAt: 24.90,
+        rating: 4.7,
+        tags: ['sport', 'bien-être'],
+        badge: '🏋️ Recommandé coachs',
+        buyUrl: 'https://votre-boutique.myshopify.com/cart/24680:1'
+      },
+      {
+        id: 'face-brush',
+        title: 'Brosse Visage 2‑en‑1 – SilkySkin',
+        desc: 'Nettoyage doux & massage micro‑vibrations. Silicone hygiénique, IPX7.',
+        image: 'https://images.unsplash.com/photo-1556229151-0ff7fb0b4f51?q=80&w=1200&auto=format&fit=crop',
+        video: '',
+        price: 19.90,
+        compareAt: 34.90,
+        rating: 4.5,
+        tags: ['beauté', 'hygiène'],
+        badge: '✨ Peau lumineuse',
+        buyUrl: 'https://votre-boutique.myshopify.com/cart/11223:1'
+      },
+      {
+        id: 'auto-vac',
+        title: 'Aspirateur Auto Portable – SwiftClean',
+        desc: 'Puissant, sans fil, embout long. Parfait pour sièges, coffres, recoins.',
+        image: 'https://images.unsplash.com/photo-1574782091223-7071b4f24c0b?q=80&w=1200&auto=format&fit=crop',
+        video: '',
+        price: 34.90,
+        compareAt: 59.90,
+        rating: 4.6,
+        tags: ['auto', 'maison'],
+        badge: '🚗 Top accessoire auto',
+        buyUrl: 'https://votre-boutique.myshopify.com/cart/99887:1'
+      },
+      {
+        id: 'ring-light',
+        title: 'Anneau Lumineux USB‑C – CreatorRing',
+        desc: 'Éclairage pro pour selfies et visios. Compact, compatible tous smartphones.',
+        image: 'https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b?q=80&w=1200&auto=format&fit=crop',
+        video: '',
+        price: 17.90,
+        compareAt: 29.90,
+        rating: 4.4,
+        tags: ['téléphone', 'création', 'viral'],
+        badge: '🎬 UGC ready',
+        buyUrl: 'https://votre-boutique.myshopify.com/cart/33579:1'
+      }
+    ];
+
+    // Tags suggérés (affichés comme filtres)
+    const TAGS = ['tout', 'viral', 'beauté', 'bien-être', 'sport', 'maison', 'auto', 'téléphone', 'été', 'gadget', 'hygiène', 'création'];
+
+    // =====================
+    // 2) Helpers & état
+    // =====================
+    const € = (n) => n.toLocaleString('fr-FR', { style:'currency', currency:'EUR' });
+    const el = (q, root=document) => root.querySelector(q);
+    const els = (q, root=document) => Array.from(root.querySelectorAll(q));
+
+    const state = { query:'', tag:'tout', cart: loadCart() };
+
+    function loadCart(){
+      try { return JSON.parse(localStorage.getItem('cart')||'[]'); } catch(e){ return []; }
+    }
+    function saveCart(){ localStorage.setItem('cart', JSON.stringify(state.cart)); renderCart(); }
+
+    // =====================
+    // 3) Rendu filtres + produits
+    // =====================
+    function renderFilters(){
+      const wrap = el('#filters');
+      wrap.innerHTML = '';
+      TAGS.forEach(t => {
+        const b = document.createElement('button');
+        b.className = 'chip' + (state.tag===t ? ' active' : '');
+        b.textContent = t;
+        b.onclick = () => { state.tag = t; renderProducts(); highlightActive(); };
+        wrap.appendChild(b);
+      });
+    }
+    function highlightActive(){
+      els('.chip', el('#filters')).forEach(ch => ch.classList.toggle('active', ch.textContent===state.tag));
+    }
+
+    function productCard(p){
+      const col = document.createElement('article');
+      col.className = 'card';
+      col.innerHTML = `
+        <div class="img">
+          <span class="pill">${p.badge||'🔥 Tendance'}</span>
+          <img src="${p.image}" alt="${p.title}">
+        </div>
+        <div class="body">
+          <div style="display:flex; justify-content:space-between; gap:8px; align-items:flex-start">
+            <h3 style="margin:0; font-size:18px">${p.title}</h3>
+            <div class="stars">${'★'.repeat(5)}<span style="color:#8aa0be"> (${p.rating})</span></div>
+          </div>
+          <p class="sub" style="margin:0">${p.desc}</p>
+          <div class="price"><b>${€(p.price)}</b> <s>${€(p.compareAt)}</s></div>
+          <div class="actions">
+            <button class="btn" data-buy="${p.id}">Acheter</button>
+            <button class="btn ghost" data-add="${p.id}">Ajouter</button>
+            <button class="chip" data-view="${p.id}">Voir</button>
+          </div>
+        </div>`;
+      // wires
+      col.querySelector('[data-add]').onclick = () => addToCart(p.id);
+      col.querySelector('[data-buy]').onclick = () => buyNow(p.id);
+      col.querySelector('[data-view]').onclick = () => openModal(p);
+      return col;
+    }
+
+    function renderProducts(){
+      const grid = el('#grid');
+      grid.innerHTML = '';
+      const q = state.query.trim().toLowerCase();
+      const filtered = PRODUCTS.filter(p => {
+        const matchTag = state.tag === 'tout' || p.tags.includes(state.tag);
+        const matchQ = !q || [p.title, p.desc, p.tags.join(' ')].join(' ').toLowerCase().includes(q);
+        return matchTag && matchQ;
+      });
+      if(!filtered.length){
+        const empty = document.createElement('div');
+        empty.style.gridColumn = '1 / -1';
+        empty.innerHTML = `<div class="feature"><b>😕 Aucun résultat</b><p class="sub">Essayez un autre mot-clé ou réinitialisez les filtres.</p></div>`;
+        grid.appendChild(empty);
+        return;
+      }
+      filtered.forEach(p => grid.appendChild(productCard(p)));
+    }
+
+    // =====================
+    // 4) Panier
+    // =====================
+    function addToCart(id){
+      const item = state.cart.find(i => i.id===id);
+      if(item) item.qty++; else state.cart.push({ id, qty:1 });
+      saveCart();
+      openCart();
+    }
+    function removeFromCart(id){
+      state.cart = state.cart.filter(i => i.id!==id); saveCart();
+    }
+    function setQty(id, delta){
+      const item = state.cart.find(i => i.id===id); if(!item) return;
+      item.qty += delta; if(item.qty<=0) removeFromCart(id); saveCart();
+    }
+    function cartLines(){
+      return state.cart.map(ci => {
+        const p = PRODUCTS.find(p => p.id===ci.id);
+        return { ...p, qty: ci.qty, line: p.price * ci.qty };
+      });
+    }
+    function cartTotal(){
+      return cartLines().reduce((s,l)=>s+l.line,0);
+    }
+    function renderCart(){
+      const box = el('#cartItems');
+      box.innerHTML = '';
+      const lines = cartLines();
+      if(!lines.length){
+        box.innerHTML = `<div class="feature"><b>Panier vide</b><p class="sub">Ajoutez un article pour commencer.</p></div>`;
+      } else {
+        lines.forEach(l => {
+          const row = document.createElement('div');
+          row.className = 'cart-item';
+          row.innerHTML = `
+            <img src="${l.image}" alt="${l.title}">
+            <div>
+              <b>${l.title}</b>
+              <div class="sub">${€(l.price)} • ${l.tags.join(', ')}</div>
+              <div class="qty">
+                <button data-dec="${l.id}">−</button>
+                <span>${l.qty}</span>
+                <button data-inc="${l.id}">+</button>
+                <button class="chip" data-del="${l.id}" style="margin-left:8px">Supprimer</button>
+              </div>
+            </div>
+            <div><b>${€(l.line)}</b></div>`;
+          row.querySelector('[data-inc]').onclick = () => setQty(l.id, +1);
+          row.querySelector('[data-dec]').onclick = () => setQty(l.id, -1);
+          row.querySelector('[data-del]').onclick = () => removeFromCart(l.id);
+          box.appendChild(row);
+        });
+      }
+      el('#cartTotal').textContent = €(cartTotal());
+    }
+
+    // Checkout : construit une URL Shopify /cart avec les IDs & qty (exemple)
+    function goCheckout(){
+      // Si vous utilisez Shopify, mappez chaque id -> variantId réel
+      const variantMap = Object.fromEntries(PRODUCTS.map(p => [p.id, (p.buyUrl.match(/cart\/(\d+):1/)||[])[1]||'']));
+      const parts = state.cart
+        .filter(ci => variantMap[ci.id])
+        .map(ci => `${variantMap[ci.id]}:${ci.qty}`);
+      if(parts.length){
+        const shop = PRODUCTS.find(p=>p.buyUrl)?.buyUrl.split('/cart/')[0] || 'https://votre-boutique.myshopify.com';
+        window.location.href = `${shop}/cart/${parts.join(',')}`;
+      } else {
+        alert("Aucun article n'a de lien d'achat configuré. Ajoutez vos URLs Shopify/Stripe.");
+      }
+    }
+
+    // =====================
+    // 5) Modale produit
+    // =====================
+    function openModal(p){
+      el('#modalTitle').textContent = p.title;
+      el('#modalDesc').textContent = p.desc;
+      el('#modalPrice').textContent = €(p.price);
+      el('#modalCompare').textContent = €(p.compareAt);
+      el('#modalStars').innerHTML = '★★★★★' + ` <span style="color:#8aa0be">(${p.rating})</span>`;
+      el('#modalImg').src = p.image;
+      el('#modalVid').style.display = p.video ? 'block' : 'none';
+      if(p.video){ el('#modalVid').src = p.video; } else { el('#modalVid').removeAttribute('src'); }
+      const tags = el('#modalTags'); tags.innerHTML = '';
+      p.tags.forEach(t=>{ const c=document.createElement('span'); c.className='chip'; c.textContent=t; tags.appendChild(c); });
+      el('#modalBuy').onclick = () => buyNow(p.id);
+      el('#modalAdd').onclick = () => addToCart(p.id);
+      el('#modal').style.display = 'grid';
+    }
+    function closeModal(){ el('#modal').style.display = 'none'; }
+
+    // =====================
+    // 6) Buy now
+    // =====================
+    function buyNow(id){
+      const p = PRODUCTS.find(p => p.id===id);
+      if(!p || !p.buyUrl){ alert('Lien d\'achat manquant. Ajoutez buyUrl au produit.'); return; }
+      window.location.href = p.buyUrl;
+    }
+
+    // =====================
+    // 7) Drawer panier
+    // =====================
+    function openCart(){ el('#drawer').classList.add('open'); }
+    function closeCart(){ el('#drawer').classList.remove('open'); }
+
+    // =====================
+    // 8) Recherche
+    // =====================
+    function onSearch(){ state.query = el('#search').value; renderProducts(); }
+
+    // =====================
+    // 9) Init
+    // =====================
+    function init(){
+      renderFilters(); renderProducts(); renderCart();
+      el('#year').textContent = new Date().getFullYear();
+      el('#search').addEventListener('input', onSearch);
+      el('#resetFilters').onclick = () => { state.tag='tout'; state.query=''; el('#search').value=''; renderProducts(); highlightActive(); };
+      el('#openCart').onclick = openCart; el('#closeCart').onclick = closeCart; el('#drawerMask').onclick = closeCart;
+      el('#checkoutBtn').onclick = goCheckout;
+      el('#closeModal').onclick = closeModal; el('#modalMask').onclick = closeModal;
+    }
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+
+  <!-- Placez vos pixels/analytics ici -->
+  <script id="analytics">
+    // Exemple: Meta Pixel / TikTok / GA4 scripts ici
+    // Les boutons ont des attributes data-* si vous souhaitez capturer les événements
+  </script>
+</body>
+</html>
